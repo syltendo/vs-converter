@@ -69,7 +69,9 @@
     {id:"excitebike",title:"Vs. Excitebike",set:"excitebk",mapper:99,ppu:4,ram:5,chrRam:0,prg:32768,chr:16384,warning:"Playable, but the title screen has minor graphical corruption.",parts:[
       ["ca721e47e5dbe72d6f231d9b20b1ca33304c5370",8192,"PRG 1"],["f3f49644f7e2887e14655e8934c7c75d4b92968e",8192,"PRG 2"],["81c9ebac895dfbc5c451b4b32e5990aba3734714",8192,"PRG 3"],["f559517c735847e2ad622418b8fa525d9c9adac3",8192,"PRG 4"],["d8544b9a0a9d8719ab601fa9c68c4305385b14c7",8192,"CHR 1"],["c4c2a11ade7788bac9dd61ea8de319c4111d2592",8192,"CHR 2"]]},
     {id:"jajamaru",title:"Vs. Ninja Jajamaru Kun",set:"jajamaru",mapper:99,ppu:8,ram:5,chrRam:0,prg:32768,chr:16384,input:5,parts:[
-      ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dc2f025a5f8acbb798dec60",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
+      ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dcf025a5f8ac5ac4d0d42b",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
+    {id:"tetris",title:"Vs. Tetris",set:"vstetris",mapper:99,ppu:2,ram:5,chrRam:0,prg:32768,chr:8192,prgPadding:8192,input:5,warning:"Palette appears incorrect in Mesen; verified with the Spiritualized core on Analogue Pocket.",parts:[
+      ["463f62aec3f26d70b35e804398a38baf8f41a5e3",8192,"PRG 1"],["27d91b957ff0b3abd5567341574318548470fb3c",8192,"PRG 2"],["2f2150138c023cb7962f3e04d34bd01be9fa2e24",8192,"PRG 3"],["ed734994d164c4b59794249a13bce333896b3ee5",8192,"CHR"]]},
     {id:"sky-kid",title:"Vs. Super Sky Kid",set:"vsskykid",mapper:206,ppu:2,ram:5,chrRam:0,prg:32768,chr:32768,parts:[
       ["e4a3d2a223f066c231631d92504f08e60b303dfd",32768,"PRG"],["bf33d175b6ab991d63a0acaf83ba22d5b7ab11b9",32768,"CHR"]]}
   ];
@@ -129,9 +131,9 @@
           if(!match)throw new Error("Could not find verified component: "+label+" (SHA-1 "+expected+"). Check that the selected ZIP is the expected MAME set.");
           found.push(match);
         }
-        const joinedLength=found.reduce((n,b)=>n+b.length,0);
-        if(joinedLength!==g.prg+g.chr)throw new Error("The matched ROM components do not match the expected PRG/CHR sizes.");
-        const header=makeHeader(g),image=new Uint8Array(header.length+joinedLength);image.set(header,0);let offset=header.length;for(const part of found){image.set(part,offset);offset+=part.length}
+        const joinedLength=found.reduce((n,b)=>n+b.length,0),padding=g.prgPadding||0;
+        if(joinedLength+padding!==g.prg+g.chr)throw new Error("The matched ROM components do not match the expected PRG/CHR sizes.");
+        const header=makeHeader(g),image=new Uint8Array(header.length+joinedLength+padding);image.set(header,0);let offset=header.length+padding;for(const part of found){image.set(part,offset);offset+=part.length}
         const blob=new Blob([image],{type:"application/octet-stream"});if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);
         const outName=g.title.replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"")+".nes";download.href=objectUrl;download.download=outName;download.textContent="Download "+outName;download.classList.add("visible");
         setStatus("Conversion complete. "+found.length+" ROM components matched their verified SHA-1 hashes.","success");
@@ -177,6 +179,7 @@
         <li>Vs. The Goonies <small><code>goonies.zip</code></small></li>
         <li>Vs. Excitebike <small><code>excitebk.zip</code></small></li>
         <li>Vs. Ninja Jajamaru Kun <small><code>jajamaru.zip</code></small></li>
+        <li>Vs. Tetris <small><code>vstetris.zip</code></small></li>
         <li>Vs. Super Sky Kid <small><code>vsskykid.zip</code></small></li>
       </ul>
     </section>
