@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
   <meta name="description" content="Build NES 2.0 ROM images from supported Nintendo VS. System MAME sets, entirely in your browser.">
-  <title>VS Converter — MAME to NES 2.0</title>
+  <title>VS. System Converter — MAME to NES 2.0</title>
   <style>
-    :root{color-scheme:dark;--bg:#101827;--panel:#192437;--panel2:#202f46;--ink:#f2f5fa;--muted:#aebbd0;--line:#34435b;--accent:#72e0bf;--accent-ink:#0a211b;--warn:#f4c66b;--bad:#ff9a92}
+    :root{color-scheme:dark;--bg:#101827;--panel:#192437;--panel2:#202f46;--ink:#f2f5fa;--muted:#aebbd0;--line:#34435b;--accent:#e60012;--accent-ink:#ffffff;--warn:#f4c66b;--bad:#ff9a92}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b58 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     a{color:var(--accent)}
-    .wrap{max-width:920px;margin:0 auto;padding:48px 22px 64px}
+    .wrap{max-width:780px;margin:0 auto;padding:36px 20px 48px}
     header{margin-bottom:28px}
     .eyebrow{color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
-    h1{font-size:clamp(2.25rem,6vw,4rem);line-height:1.03;letter-spacing:-.045em;margin:.45rem 0 .8rem}
-    header p{max-width:680px;color:var(--muted);font-size:1.08rem;margin:0}
-    .card{background:linear-gradient(155deg,rgba(32,47,70,.96),rgba(25,36,55,.96));border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+    h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.03;letter-spacing:-.045em;margin:.45rem 0 .8rem}
+    header p{max-width:640px;color:var(--muted);font-size:1.02rem;margin:0}
+    .card{background:linear-gradient(155deg,rgba(32,47,70,.96),rgba(25,36,55,.96));border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 18px 50px rgba(0,0,0,.18)}
     .card h2{font-size:1.2rem;margin:0 0 14px}
     label{display:block;font-weight:700;margin:0 0 8px}
     select,.filebox{width:100%;border:1px solid #52627a;border-radius:11px;background:#111b2b;color:var(--ink);font:inherit;padding:13px 14px}
@@ -24,7 +24,7 @@
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
     .hint{color:var(--muted);font-size:.92rem;margin:7px 0 0}
     .drop{margin-top:18px;border:1px dashed #687994;border-radius:13px;padding:18px;background:rgba(10,18,31,.38);transition:.15s ease}
-    .drop.drag{border-color:var(--accent);background:rgba(114,224,191,.09)}
+    .drop.drag{border-color:var(--accent);background:rgba(230,0,18,.09)}
     .drop input{display:block;width:100%;margin-top:10px;color:var(--muted)}
     .file-name{color:var(--accent);font-weight:650;overflow-wrap:anywhere}
     .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
@@ -37,7 +37,7 @@
     .status.success{color:var(--accent)}
     .privacy{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.94rem;margin-top:17px}
     .privacy strong{color:var(--ink)}
-    .dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;box-shadow:0 0 14px rgba(114,224,191,.7)}
+    .dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;box-shadow:0 0 14px rgba(230,0,18,.7)}
     .notice{border-left:3px solid var(--warn);padding:10px 13px;background:rgba(244,198,107,.08);color:#f5dfac;border-radius:0 9px 9px 0;margin:14px 0 0;font-size:.93rem}
     .details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
     .detail{background:rgba(7,13,23,.32);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
@@ -142,7 +142,7 @@
   <main class="wrap">
     <header>
       <div class="eyebrow">Nintendo VS. System · MAME set to NES 2.0</div>
-      <h1>VS Converter</h1>
+      <h1>VS. System Converter</h1>
       <p>Build a headered NES image from a supported VS. System MAME ZIP set for testing with Analogue Pocket and other NES emulators.</p>
     </header>
     <section class="card" aria-labelledby="convert-title">
@@ -180,7 +180,7 @@
       <ol class="steps"><li>Choose the game profile or let the ZIP filename select it.</li><li>Choose the matching MAME ZIP archive.</li><li>Convert, then load the downloaded <code>.nes</code> in your emulator or compatible OpenFPGA core.</li></ol>
       <p class="hint">This tool builds ROM images from files you provide. It does not distribute game ROMs. A correctly built image does not guarantee that a particular emulator or FPGA core supports the game's mapper, inputs, protection hardware, or VS features.</p>
     </section>
-    <footer>VS Converter · ROM data stays on your device</footer>
+    <footer>VS. System Converter · ROM data stays on your device</footer>
   </main>
 </body>
 </html>
