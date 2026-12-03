@@ -54,23 +54,19 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
   <script defer>
   const GAMES = [
-    {id:"battle-city",title:"Vs. Battle City",set:"btlecity",mapper:99,ppu:2,ram:5,chrRam:0,prg:32768,chr:16384,parts:[
+    {id:"battle-city",title:"Vs. Battle City",set:"btlecity",mapper:99,ppu:2,ram:5,chrRam:0,prg:32768,chr:16384,warning:"Playable, but the title screen has minor graphical corruption.",parts:[
       ["f3313700955498800a3d59c523ba2a4e0cf443bc",8192,"PRG 1"],["a8b3e8deb1e625d764aaffe86a513bc7ede51a46",8192,"PRG 2"],["ba90d8178a23caedbf0e7188256b7cbfebf35eeb",8192,"PRG 3"],["e4e73e4dcaa5c2374d7e3844d6d3fdb192ac9674",8192,"PRG 4"],["db1a18083667fdaf6cdd9ed7666bec6bf6e39f29",8192,"CHR 1"],["c14706e6a5524f81e79c101e32deef9f3d60de3f",8192,"CHR 2"]]},
     {id:"dr-mario",title:"Vs. Dr. Mario",set:"drmario",mapper:1,ppu:4,ram:5,chrRam:0,prg:65536,chr:32768,parts:[
       ["cd74c3a7a2fc7c25420037ae5f4a25307aff6587",65536,"PRG"],["32a4299ead7b37f49877dc9597653b07a73ddbf3",32768,"CHR"]]},
-    {id:"ice-climber",title:"Vs. Ice Climber (IC4-4 B-1)",set:"iceclimb",mapper:99,ppu:5,ram:5,chrRam:0,prg:32768,chr:16384,parts:[
-      ["3ba6228ac8011371fc36ce9dde4fc158a81a99a2",8192,"PRG 1"],["f40812d4275dabaac6f9539e1300c08d07992654",8192,"PRG 2"],["f798da6c107926790026d4a4d384961dbff2380e",8192,"PRG 3"],["0fb913853decebec1d5d15ee5adc8027cd66f016",8192,"PRG 4"],["4cf94d711cdb5715d14f1ab3cadec245e0adfb1e",8192,"CHR 1"],["676e0ab574dec08df562c6f278e8a9cc7c8afa41",8192,"CHR 2"]]},
     {id:"super-mario",title:"Vs. Super Mario Bros. (Set E Rev 4)",set:"suprmrio",mapper:99,ppu:5,ram:5,chrRam:0,prg:32768,chr:16384,parts:[
       ["08162a7c987f1939d09bebdb676f596c86abf465",8192,"PRG 1"],["de4494e4dd52f7f7b04cf1d9019fd89fb90eaca9",8192,"PRG 2"],["8563ceaca664cf4495ef1020c07179ca7e4af9f3",8192,"PRG 3"],["f17db88ce0c9bf1ed88dc16b9650f11d10835cec",8192,"PRG 4"],["22ab61589742cfa4cc6856f7205d7b4b8310bc4d",8192,"CHR 1"],["69ecf7a3cc8bf719c1581ec7c0d68798817d416f",8192,"CHR 2"]]},
     {id:"castlevania",title:"Vs. Castlevania",set:"cstlevna",mapper:2,ppu:3,ram:0,chrRam:7,prg:131072,chr:0,parts:[
       ["9eb3b75e7b45df51b8bcd29df84689a7e8557f4f",131072,"PRG"]]},
-    {id:"super-xevious",title:"Vs. Super Xevious",set:"supxevs",mapper:206,ppu:2,ram:5,chrRam:0,prg:131072,chr:32768,warning:"This game uses a dedicated protection device. A standard NES image cannot reproduce it, so the output may not boot or play correctly.",parts:[
-      ["3b18c0bb33dd5a95f52a2de7b9a5730990517ad9",65536,"PRG 1"],["04ca386ef4ad79f99d1efdc0a4d908ef0e523d75",65536,"PRG 2"],["a033bbaf0c28504ed2a641dea28f016a88ef03ac",32768,"CHR"]]},
     {id:"gradius",title:"Vs. Gradius",set:"vsgradus",mapper:151,ppu:2,ram:5,chrRam:0,prg:65536,chr:65536,parts:[
       ["b26efe78798453a903921723f3c9ac69f579b7d2",65536,"PRG"],["0a3f48aec529b92abc261952e632af7ff766b1ef",65536,"CHR"]]},
     {id:"goonies",title:"Vs. The Goonies",set:"goonies",mapper:151,ppu:4,ram:5,chrRam:0,prg:65536,chr:65536,fourScreen:true,input:5,parts:[
       ["ac187904c125e56a71acff979e53f3398a05c075",65536,"PRG"],["7221c2499531e591a5a99e2cb339ae3a76b662c2",65536,"CHR"]]},
-    {id:"excitebike",title:"Vs. Excitebike",set:"excitebk",mapper:99,ppu:4,ram:5,chrRam:0,prg:32768,chr:16384,parts:[
+    {id:"excitebike",title:"Vs. Excitebike",set:"excitebk",mapper:99,ppu:4,ram:5,chrRam:0,prg:32768,chr:16384,warning:"Playable, but the title screen has minor graphical corruption.",parts:[
       ["ca721e47e5dbe72d6f231d9b20b1ca33304c5370",8192,"PRG 1"],["f3f49644f7e2887e14655e8934c7c75d4b92968e",8192,"PRG 2"],["81c9ebac895dfbc5c451b4b32e5990aba3734714",8192,"PRG 3"],["f559517c735847e2ad622418b8fa525d9c9adac3",8192,"PRG 4"],["d8544b9a0a9d8719ab601fa9c68c4305385b14c7",8192,"CHR 1"],["c4c2a11ade7788bac9dd61ea8de319c4111d2592",8192,"CHR 2"]]},
     {id:"jajamaru",title:"Vs. Ninja Jajamaru Kun",set:"jajamaru",mapper:99,ppu:8,ram:5,chrRam:0,prg:32768,chr:16384,input:5,parts:[
       ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dc2f025a5f8acbb798dec60",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
@@ -175,10 +171,8 @@
       <ul class="list">
         <li>Vs. Battle City <small><code>btlecity.zip</code></small></li>
         <li>Vs. Dr. Mario <small><code>drmario.zip</code></small></li>
-        <li>Vs. Ice Climber, IC4-4 B-1 <small><code>iceclimb.zip</code></small></li>
         <li>Vs. Super Mario Bros., Set E Rev 4 <small><code>suprmrio.zip</code></small></li>
         <li>Vs. Castlevania <small><code>cstlevna.zip</code></small></li>
-        <li>Vs. Super Xevious <small><code>supxevs.zip</code></small></li>
         <li>Vs. Gradius <small><code>vsgradus.zip</code></small></li>
         <li>Vs. The Goonies <small><code>goonies.zip</code></small></li>
         <li>Vs. Excitebike <small><code>excitebk.zip</code></small></li>
