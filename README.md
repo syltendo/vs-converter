@@ -1,4 +1,4 @@
-# VS Converter
+# VS. System Converter
 
 A browser-only tool that builds NES 2.0 images from selected Nintendo VS. System MAME ROM sets.
 
