@@ -72,8 +72,7 @@
       ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dc2f025a5f8acbb798dec60",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
     {id:"tetris",title:"Vs. Tetris",set:"vstetris",mapper:99,ppu:2,ram:5,chrRam:0,prg:32768,chr:8192,prgPadding:8192,input:5,warning:"Palette appears incorrect in Mesen; verified with the Spiritualized core on Analogue Pocket.",parts:[
       ["463f62aec3f26d70b35e804398a38baf8f41a5e3",8192,"PRG 1"],["27d91b957ff0b3abd5567341574318548470fb3c",8192,"PRG 2"],["2f2150138c023cb7962f3e04d34bd01be9fa2e24",8192,"PRG 3"],["ed734994d164c4b59794249a13bce333896b3ee5",8192,"CHR"]]},
-    {id:"sky-kid",title:"Vs. Super Sky Kid",set:"vsskykid",mapper:206,ppu:2,ram:5,chrRam:0,prg:32768,chr:32768,parts:[
-      ["e4a3d2a223f066c231631d92504f08e60b303dfd",32768,"PRG"],["bf33d175b6ab991d63a0acaf83ba22d5b7ab11b9",32768,"CHR"]]}
+
   ];
   document.addEventListener("DOMContentLoaded", () => {
     const gameSelect=document.querySelector("#game"), fileInput=document.querySelector("#zip"), drop=document.querySelector("#drop"), fileName=document.querySelector("#file-name"), convert=document.querySelector("#convert"), status=document.querySelector("#status"), download=document.querySelector("#download"), detailBox=document.querySelector("#details"), warning=document.querySelector("#warning");
@@ -180,7 +179,6 @@
         <li>Vs. Excitebike <small><code>excitebk.zip</code></small></li>
         <li>Vs. Ninja Jajamaru Kun <small><code>jajamaru.zip</code></small></li>
         <li>Vs. Tetris <small><code>vstetris.zip</code></small></li>
-        <li>Vs. Super Sky Kid <small><code>vsskykid.zip</code></small></li>
       </ul>
     </section>
     <section class="card">
