@@ -68,6 +68,12 @@
       ["3b18c0bb33dd5a95f52a2de7b9a5730990517ad9",65536,"PRG 1"],["04ca386ef4ad79f99d1efdc0a4d908ef0e523d75",65536,"PRG 2"],["a033bbaf0c28504ed2a641dea28f016a88ef03ac",32768,"CHR"]]},
     {id:"gradius",title:"Vs. Gradius",set:"vsgradus",mapper:151,ppu:2,ram:5,chrRam:0,prg:65536,chr:65536,parts:[
       ["b26efe78798453a903921723f3c9ac69f579b7d2",65536,"PRG"],["0a3f48aec529b92abc261952e632af7ff766b1ef",65536,"CHR"]]},
+    {id:"goonies",title:"Vs. The Goonies",set:"goonies",mapper:151,ppu:4,ram:5,chrRam:0,prg:65536,chr:65536,fourScreen:true,input:5,parts:[
+      ["ac187904c125e56a71acff979e53f3398a05c075",65536,"PRG"],["7221c2499531e591a5a99e2cb339ae3a76b662c2",65536,"CHR"]]},
+    {id:"excitebike",title:"Vs. Excitebike",set:"excitebk",mapper:99,ppu:4,ram:5,chrRam:0,prg:32768,chr:16384,parts:[
+      ["ca721e47e5dbe72d6f231d9b20b1ca33304c5370",8192,"PRG 1"],["f3f49644f7e2887e14655e8934c7c75d4b92968e",8192,"PRG 2"],["81c9ebac895dfbc5c451b4b32e5990aba3734714",8192,"PRG 3"],["f559517c735847e2ad622418b8fa525d9c9adac3",8192,"PRG 4"],["d8544b9a0a9d8719ab601fa9c68c4305385b14c7",8192,"CHR 1"],["c4c2a11ade7788bac9dd61ea8de319c4111d2592",8192,"CHR 2"]]},
+    {id:"jajamaru",title:"Vs. Ninja Jajamaru Kun",set:"jajamaru",mapper:99,ppu:8,ram:5,chrRam:0,prg:32768,chr:16384,input:5,parts:[
+      ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dc2f025a5f8acbb798dec60",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
     {id:"sky-kid",title:"Vs. Super Sky Kid",set:"vsskykid",mapper:206,ppu:2,ram:5,chrRam:0,prg:32768,chr:32768,parts:[
       ["e4a3d2a223f066c231631d92504f08e60b303dfd",32768,"PRG"],["bf33d175b6ab991d63a0acaf83ba22d5b7ab11b9",32768,"CHR"]]}
   ];
@@ -83,7 +89,8 @@
       warning.hidden=!g.warning;
       warning.textContent=g.warning||"";
       detailBox.innerHTML="";
-      [["MAME set",g.set],["Mapper",String(g.mapper)],["VS PPU",["","","RP2C04-0001","RP2C04-0002","RP2C04-0003","RP2C04-0004"][g.ppu]||"VS PPU "+g.ppu],["PRG ROM",(g.prg/1024)+" KiB"],["CHR ROM",g.chr?((g.chr/1024)+" KiB"):"8 KiB CHR RAM"],["Mirroring","Vertical"]].forEach(pair=>{const d=document.createElement("div");d.className="detail";const s=document.createElement("span");s.textContent=pair[0];const b=document.createElement("strong");b.textContent=pair[1];d.append(s,b);detailBox.append(d)});
+      const ppuNames={0:"RP2C03B",2:"RP2C04-0001",3:"RP2C04-0002",4:"RP2C04-0003",5:"RP2C04-0004",8:"RC2C05-01"};
+      [["MAME set",g.set],["Mapper",String(g.mapper)],["VS PPU",ppuNames[g.ppu]||"VS PPU "+g.ppu],["PRG ROM",(g.prg/1024)+" KiB"],["CHR ROM",g.chr?((g.chr/1024)+" KiB"):"8 KiB CHR RAM"],["Mirroring",g.fourScreen?"4-screen VRAM":"Vertical"]].forEach(pair=>{const d=document.createElement("div");d.className="detail";const s=document.createElement("span");s.textContent=pair[0];const b=document.createElement("strong");b.textContent=pair[1];d.append(s,b);detailBox.append(d)});
     }
     gameSelect.addEventListener("change",refresh);
     function acceptFile(file){
@@ -100,10 +107,11 @@
     function makeHeader(g){
       const prgUnits=g.prg/16384,chrUnits=g.chr/8192;
       if(!Number.isInteger(prgUnits)||!Number.isInteger(chrUnits)||prgUnits>255||chrUnits>255)throw new Error("This ROM size cannot be represented by this header profile.");
-      const flags6=((g.mapper&15)<<4)|1;
+      let flags6=((g.mapper&15)<<4)|1;
       const flags7=(g.mapper&0xf0)|0x09;
       const flags8=((g.mapper>>8)&15);
-      return new Uint8Array([0x4e,0x45,0x53,0x1a,prgUnits,chrUnits,flags6,flags7,flags8,0,g.ram,(g.chr===0?g.chrRam:0),0,g.ppu,0,0]);
+      if(g.fourScreen)flags6|=0x08;
+      return new Uint8Array([0x4e,0x45,0x53,0x1a,prgUnits,chrUnits,flags6,flags7,flags8,0,g.ram,(g.chr===0?g.chrRam:0),0,g.ppu,0,g.input||0]);
     }
     convert.addEventListener("click",async()=>{
       if(!selectedFile)return;
@@ -172,6 +180,9 @@
         <li>Vs. Castlevania <small><code>cstlevna.zip</code></small></li>
         <li>Vs. Super Xevious <small><code>supxevs.zip</code></small></li>
         <li>Vs. Gradius <small><code>vsgradus.zip</code></small></li>
+        <li>Vs. The Goonies <small><code>goonies.zip</code></small></li>
+        <li>Vs. Excitebike <small><code>excitebk.zip</code></small></li>
+        <li>Vs. Ninja Jajamaru Kun <small><code>jajamaru.zip</code></small></li>
         <li>Vs. Super Sky Kid <small><code>vsskykid.zip</code></small></li>
       </ul>
     </section>
