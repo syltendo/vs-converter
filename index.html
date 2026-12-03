@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Build NES 2.0 ROM images from supported Nintendo VS. System MAME sets, entirely in your browser.">
+  <meta name="description" content="Convert supported Nintendo VS. System MAME sets for the Analogue Pocket with the Spiritualized NES core. Other emulators may show errors.">
   <title>VS. System Converter — MAME to NES 2.0</title>
   <style>
     :root{color-scheme:dark;--bg:#101827;--panel:#192437;--panel2:#202f46;--ink:#f2f5fa;--muted:#aebbd0;--line:#34435b;--accent:#e60012;--accent-ink:#ffffff;--warn:#f4c66b;--bad:#ff9a92}
@@ -69,7 +69,7 @@
     {id:"excitebike",title:"Vs. Excitebike",set:"excitebk",mapper:99,ppu:4,ram:5,chrRam:0,prg:32768,chr:16384,warning:"Playable, but the title screen has minor graphical corruption.",parts:[
       ["ca721e47e5dbe72d6f231d9b20b1ca33304c5370",8192,"PRG 1"],["f3f49644f7e2887e14655e8934c7c75d4b92968e",8192,"PRG 2"],["81c9ebac895dfbc5c451b4b32e5990aba3734714",8192,"PRG 3"],["f559517c735847e2ad622418b8fa525d9c9adac3",8192,"PRG 4"],["d8544b9a0a9d8719ab601fa9c68c4305385b14c7",8192,"CHR 1"],["c4c2a11ade7788bac9dd61ea8de319c4111d2592",8192,"CHR 2"]]},
     {id:"jajamaru",title:"Vs. Ninja Jajamaru Kun",set:"jajamaru",mapper:99,ppu:8,ram:5,chrRam:0,prg:32768,chr:16384,input:5,parts:[
-      ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dcf025a5f8ac5ac4d0d42b",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
+      ["ebcf9ad06e302c51ee4432631a6b0fb85a9630ed",8192,"PRG 1"],["6a0c9cf97006a8a41dc2f025a5f8acbb798dec60",8192,"PRG 2"],["1e5e2a9e0dcebeccd7df59491ca0bc5ac4d0d42b",8192,"PRG 3"],["1f67b58bacb145a3ff8b8380b44cd60251051c71",8192,"PRG 4"],["8cb4b0819652df484553b9dd1f82391d51c90fcc",8192,"CHR 1"],["402dcf6ad443baeee3038ecab12db008a1ad2787",8192,"CHR 2"]]},
     {id:"tetris",title:"Vs. Tetris",set:"vstetris",mapper:99,ppu:2,ram:5,chrRam:0,prg:32768,chr:8192,prgPadding:8192,input:5,warning:"Palette appears incorrect in Mesen; verified with the Spiritualized core on Analogue Pocket.",parts:[
       ["463f62aec3f26d70b35e804398a38baf8f41a5e3",8192,"PRG 1"],["27d91b957ff0b3abd5567341574318548470fb3c",8192,"PRG 2"],["2f2150138c023cb7962f3e04d34bd01be9fa2e24",8192,"PRG 3"],["ed734994d164c4b59794249a13bce333896b3ee5",8192,"CHR"]]},
     {id:"sky-kid",title:"Vs. Super Sky Kid",set:"vsskykid",mapper:206,ppu:2,ram:5,chrRam:0,prg:32768,chr:32768,parts:[
@@ -149,7 +149,7 @@
     <header>
       <div class="eyebrow">Nintendo VS. System · MAME set to NES 2.0</div>
       <h1>VS. System Converter</h1>
-      <p>Build a headered NES image from a supported VS. System MAME ZIP set for testing with Analogue Pocket and other NES emulators.</p>
+      <p>Convert supported Nintendo VS. System MAME sets for use on Analogue Pocket with the Spiritualized NES core. Converted ROMs may show errors in other emulators.</p>
     </header>
     <section class="card" aria-labelledby="convert-title">
       <h2 id="convert-title">Choose a game and its MAME ZIP</h2>
@@ -185,8 +185,8 @@
     </section>
     <section class="card">
       <h2>How to use it</h2>
-      <ol class="steps"><li>Choose the game profile or let the ZIP filename select it.</li><li>Choose the matching MAME ZIP archive.</li><li>Convert, then load the downloaded <code>.nes</code> in your emulator or compatible OpenFPGA core.</li></ol>
-      <p class="hint">This tool builds ROM images from files you provide. It does not distribute game ROMs. A correctly built image does not guarantee that a particular emulator or FPGA core supports the game's mapper, inputs, protection hardware, or VS features.</p>
+      <ol class="steps"><li>Choose the game profile or let the ZIP filename select it.</li><li>Choose the matching MAME ZIP archive.</li><li>Convert, then load the downloaded <code>.nes</code> in the Spiritualized NES core on Analogue Pocket.</li></ol>
+      <p class="hint">This tool builds ROM images from files you provide. It does not distribute game ROMs. Profiles target the Analogue Pocket with the Spiritualized NES core; converted ROMs may show graphical, audio, or gameplay errors in other emulators.</p>
     </section>
     <footer>VS. System Converter · ROM data stays on your device</footer>
   </main>
